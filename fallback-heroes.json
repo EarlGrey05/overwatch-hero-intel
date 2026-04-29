@@ -1,0 +1,70 @@
+{
+  "heroes": [
+    {
+      "key": "dva",
+      "name": "D.Va",
+      "role": "tank",
+      "subrole": "initiator",
+      "portrait": "https://d15f34w2p8l1cc.cloudfront.net/overwatch/df5a5532862d9292634fb3dc0e51a4705aa601de65e5e815513ccc663d84de56.png"
+    },
+    {
+      "key": "genji",
+      "name": "Genji",
+      "role": "damage",
+      "subrole": "flanker",
+      "portrait": "https://d15f34w2p8l1cc.cloudfront.net/overwatch/156b12c20b1aea872c1eeb5bb37a7de1047b2ab30ecefd0663a8925badde1ea8.png"
+    },
+    {
+      "key": "tracer",
+      "name": "Tracer",
+      "role": "damage",
+      "subrole": "flanker",
+      "portrait": "https://d15f34w2p8l1cc.cloudfront.net/overwatch/4504f6f15cb3feaa92ecd38e01dcf751cb5abdac2e0bb52d0555727e53277502.png"
+    },
+    {
+      "key": "kiriko",
+      "name": "Kiriko",
+      "role": "support",
+      "subrole": "medic",
+      "portrait": "https://d15f34w2p8l1cc.cloudfront.net/overwatch/408603fe037e8576078eaac5eab2fb251489ced4003b11f5f522776d43d0b83d.png"
+    }
+  ],
+  "details": {
+    "tracer": {
+      "name": "Tracer",
+      "description": "時間を操る機動型ダメージヒーロー。",
+      "role": "damage",
+      "subrole": "flanker",
+      "location": "London, England",
+      "portrait": "https://d15f34w2p8l1cc.cloudfront.net/overwatch/4504f6f15cb3feaa92ecd38e01dcf751cb5abdac2e0bb52d0555727e53277502.png",
+      "hitpoints": {
+        "health": 175,
+        "armor": 0,
+        "shields": 0,
+        "total": 175
+      },
+      "abilities": [
+        {
+          "name": "Pulse Pistols",
+          "description": "近距離用の自動連射ピストル。"
+        },
+        {
+          "name": "Blink",
+          "description": "移動方向へ短距離テレポートする。"
+        },
+        {
+          "name": "Recall",
+          "description": "数秒前の位置と体力に戻る。"
+        },
+        {
+          "name": "Pulse Bomb",
+          "description": "高威力の粘着爆弾を投げる。"
+        }
+      ],
+      "perks": {
+        "minor": [],
+        "major": []
+      }
+    }
+  }
+}

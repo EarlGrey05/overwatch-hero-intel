@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Overwatch Hero Intel</title>
+  <link rel="preconnect" href="https://overfast-api.tekrop.fr">
+  <link rel="preconnect" href="https://d15f34w2p8l1cc.cloudfront.net">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <p class="eyebrow">最新ヒーローブラウザー</p>
+      <h1>Overwatch Hero Intel</h1>
+    </div>
+    <a class="source-link" href="https://overwatch.blizzard.com/ja-jp/heroes/" target="_blank" rel="noreferrer">公式ヒーロー一覧</a>
+  </header>
+
+  <main class="shell">
+    <aside class="hero-panel" aria-label="ヒーロー一覧">
+      <div class="search-row">
+        <input id="heroSearch" type="search" placeholder="ヒーローを検索" autocomplete="off">
+      </div>
+      <div class="role-tabs" aria-label="ロールで絞り込み">
+        <button class="role-tab active" data-role="all">すべて</button>
+        <button class="role-tab" data-role="tank">タンク</button>
+        <button class="role-tab" data-role="damage">ダメージ</button>
+        <button class="role-tab" data-role="support">サポート</button>
+      </div>
+      <p id="status" class="status">最新データを読み込み中...</p>
+      <div id="heroGrid" class="hero-grid"></div>
+    </aside>
+
+    <section class="detail-panel" aria-live="polite">
+      <div id="heroDetail" class="hero-detail empty-state">
+        <p class="eyebrow">ヒーロー選択</p>
+        <h2>左のアイコンからヒーローを選択</h2>
+        <p>メイン攻撃、アビリティ、パーク、体力、ロールをまとめて確認できます。</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
