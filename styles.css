@@ -306,6 +306,56 @@ h3 {
   gap: 12px;
 }
 
+.info-group,
+.perk-group {
+  display: grid;
+  gap: 10px;
+}
+
+.info-group + .info-group,
+.perk-group + .perk-group {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.info-group h3,
+.perk-group h3 {
+  margin: 0;
+  color: var(--accent);
+  font-size: 0.92rem;
+  letter-spacing: 0;
+}
+
+.icon-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(58px, 1fr));
+  gap: 10px;
+}
+
+.icon-only-card {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--panel-2);
+  cursor: pointer;
+}
+
+.icon-only-card:hover,
+.icon-only-card:focus-visible {
+  border-color: var(--accent);
+  outline: none;
+}
+
+.icon-only-card img {
+  width: min(46px, 72%);
+  height: min(46px, 72%);
+  object-fit: contain;
+}
+
 .ability-card,
 .perk-card {
   display: grid;
@@ -324,11 +374,34 @@ h3 {
   object-fit: contain;
 }
 
+.japanese-ability-card {
+  grid-template-columns: 46px 1fr;
+}
+
+.ability-type {
+  display: inline-grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border: 1px solid rgba(94, 200, 255, 0.55);
+  border-radius: 999px;
+  color: var(--accent-2);
+  font-size: 0.78rem;
+  font-weight: 900;
+  background: rgba(94, 200, 255, 0.1);
+}
+
 .ability-card p,
 .perk-card p {
   margin-bottom: 0;
   color: var(--muted);
   line-height: 1.55;
+}
+
+.source-text {
+  margin-bottom: 6px;
+  color: var(--text);
+  font-size: 0.88rem;
 }
 
 .damage-box {
@@ -352,6 +425,43 @@ h3 {
 .damage-box dd {
   margin: 0;
   font-weight: 800;
+}
+
+.guide-box {
+  display: grid;
+  gap: 10px;
+  margin: 0 0 18px;
+}
+
+.guide-row {
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: rgba(94, 200, 255, 0.08);
+}
+
+.guide-row strong {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--accent-2);
+}
+
+.guide-row p {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+.perk-tier {
+  display: inline-grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border: 1px solid rgba(255, 181, 71, 0.55);
+  border-radius: 999px;
+  color: var(--accent);
+  font-weight: 900;
+  background: rgba(255, 181, 71, 0.1);
 }
 
 .small-note {
