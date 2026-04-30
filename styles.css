@@ -163,13 +163,14 @@ h3 {
 }
 
 .hero-button {
+  --hero-role-color: var(--line);
   position: relative;
   display: grid;
   justify-items: center;
   gap: 6px;
   min-height: 100px;
   padding: 8px 5px;
-  border: 1px solid var(--line);
+  border: 2px solid var(--hero-role-color);
   border-radius: 6px;
   color: var(--text);
   background: #171c24;
@@ -178,8 +179,20 @@ h3 {
 
 .hero-button:hover,
 .hero-button.active {
-  border-color: var(--accent);
   background: #222936;
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--hero-role-color) 28%, transparent);
+}
+
+.hero-button.role-tank {
+  --hero-role-color: var(--tank);
+}
+
+.hero-button.role-damage {
+  --hero-role-color: var(--damage);
+}
+
+.hero-button.role-support {
+  --hero-role-color: var(--support);
 }
 
 .hero-button img {
@@ -200,12 +213,7 @@ h3 {
 }
 
 .role-dot {
-  position: absolute;
-  top: 7px;
-  right: 7px;
-  width: 10px;
-  height: 10px;
-  border-radius: 999px;
+  display: none;
 }
 
 .role-dot.tank {
@@ -359,7 +367,7 @@ h3 {
 .ability-card,
 .perk-card {
   display: grid;
-  grid-template-columns: 46px 1fr;
+  grid-template-columns: 52px 1fr;
   gap: 12px;
   padding: 12px;
   border: 1px solid var(--line);
@@ -369,22 +377,33 @@ h3 {
 
 .ability-card img,
 .perk-card img {
-  width: 46px;
-  height: 46px;
+  width: 52px;
+  height: 52px;
+  padding: 5px;
   object-fit: contain;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-top: 4px solid rgba(94, 200, 255, 0.7);
+  border-radius: 6px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(10, 14, 20, 0.22));
+}
+
+.perk-group .ability-card img,
+.perk-card img {
+  border-top-color: rgba(255, 181, 71, 0.76);
 }
 
 .japanese-ability-card {
-  grid-template-columns: 46px 1fr;
+  grid-template-columns: 52px 1fr;
 }
 
 .ability-type {
   display: inline-grid;
   place-items: center;
-  width: 42px;
-  height: 42px;
+  width: 52px;
+  height: 52px;
   border: 1px solid rgba(94, 200, 255, 0.55);
-  border-radius: 999px;
+  border-top: 4px solid rgba(94, 200, 255, 0.7);
+  border-radius: 6px;
   color: var(--accent-2);
   font-size: 0.78rem;
   font-weight: 900;
@@ -455,10 +474,11 @@ h3 {
 .perk-tier {
   display: inline-grid;
   place-items: center;
-  width: 42px;
-  height: 42px;
+  width: 52px;
+  height: 52px;
   border: 1px solid rgba(255, 181, 71, 0.55);
-  border-radius: 999px;
+  border-top: 4px solid rgba(255, 181, 71, 0.76);
+  border-radius: 6px;
   color: var(--accent);
   font-weight: 900;
   background: rgba(255, 181, 71, 0.1);
@@ -493,16 +513,173 @@ h3 {
 }
 
 @media (max-width: 620px) {
+  body {
+    background: var(--bg);
+  }
+
   .topbar {
     align-items: flex-start;
     flex-direction: column;
+    gap: 12px;
+    padding: 16px 12px;
+  }
+
+  .eyebrow {
+    margin-bottom: 4px;
+    font-size: 0.7rem;
+  }
+
+  h1 {
+    font-size: 1.35rem;
+    line-height: 1.25;
+  }
+
+  h2 {
+    font-size: 1.8rem;
+    line-height: 1.12;
+  }
+
+  .source-link {
+    width: 100%;
+    min-height: 36px;
+    padding: 8px 10px;
+    text-align: center;
   }
 
   .shell {
+    gap: 10px;
+    padding: 8px;
+  }
+
+  .hero-panel,
+  .detail-panel {
+    border-radius: 0;
+    background: rgba(25, 29, 37, 0.96);
+  }
+
+  .hero-panel {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    gap: 10px;
     padding: 10px;
+    box-shadow: 0 12px 26px rgba(0, 0, 0, 0.32);
+  }
+
+  .search-row input {
+    min-height: 40px;
   }
 
   .role-tabs {
     grid-template-columns: repeat(2, 1fr);
+  }
+
+  .role-tab {
+    min-height: 34px;
+    font-size: 0.82rem;
+  }
+
+  .status {
+    min-height: auto;
+    font-size: 0.76rem;
+  }
+
+  .hero-grid {
+    display: flex;
+    gap: 8px;
+    max-height: none;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 0 0 4px;
+    scroll-snap-type: x proximity;
+  }
+
+  .hero-button {
+    flex: 0 0 72px;
+    min-height: 86px;
+    padding: 7px 4px;
+    scroll-snap-align: start;
+  }
+
+  .hero-button img {
+    width: 48px;
+    height: 48px;
+  }
+
+  .hero-button span:not(.role-dot) {
+    font-size: 0.68rem;
+  }
+
+  .hero-hero {
+    min-height: auto;
+  }
+
+  .portrait-wrap {
+    max-height: 190px;
+    place-items: end center;
+  }
+
+  .portrait-wrap img {
+    width: min(74%, 230px);
+    max-height: 190px;
+  }
+
+  .hero-copy {
+    padding: 18px 14px;
+  }
+
+  .meta-pills,
+  .stat-strip {
+    gap: 6px;
+    margin: 12px 0;
+  }
+
+  .pill,
+  .stat {
+    min-height: 30px;
+    padding: 6px 8px;
+    font-size: 0.82rem;
+  }
+
+  .content-grid {
+    gap: 10px;
+    padding: 10px;
+  }
+
+  .section {
+    padding: 12px;
+  }
+
+  .ability-card,
+  .perk-card {
+    grid-template-columns: 38px 1fr;
+    gap: 10px;
+    padding: 10px;
+  }
+
+  .ability-card img,
+  .perk-card img {
+    width: 38px;
+    height: 38px;
+  }
+
+  .ability-type,
+  .perk-tier {
+    width: 38px;
+    height: 38px;
+    font-size: 0.7rem;
+  }
+
+  .damage-box dl {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+
+  .damage-box dt {
+    font-size: 0.78rem;
+  }
+
+  .damage-box dd {
+    margin-bottom: 6px;
   }
 }
