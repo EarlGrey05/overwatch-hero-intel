@@ -3566,7 +3566,7 @@ function renderHeroes() {
   });
 
   heroGrid.innerHTML = filtered.map((hero) => `
-    <button class="hero-button ${hero.key === state.selectedKey ? "active" : ""}" data-key="${hero.key}" title="${escapeHtml(hero.name)}">
+    <button class="hero-button role-${hero.role} ${hero.key === state.selectedKey ? "active" : ""}" data-key="${hero.key}" title="${escapeHtml(hero.name)}">
       <span class="role-dot ${hero.role}"></span>
       <img src="${hero.portrait}" alt="${escapeHtml(hero.name)}">
       <span>${escapeHtml(hero.name)}</span>
