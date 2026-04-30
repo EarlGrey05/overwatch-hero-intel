@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>現環境のヒーローランク表 | Overwatch Hero Intel</title>
+  <link rel="preconnect" href="https://overfast-api.tekrop.fr">
+  <link rel="preconnect" href="https://d15f34w2p8l1cc.cloudfront.net">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <p class="eyebrow">現環境のヒーローランク表</p>
+      <h1>EarlGreyが作ったOverWatchサイト♡</h1>
+      <nav class="site-links" aria-label="サイト内リンク集">
+        <a href="index.html">ヒーロー情報へ戻る</a>
+        <a href="playstyle.html">プレイスタイルヒーロー診断</a>
+        <a href="matchups.html">ヒーロー相性表</a>
+        <a href="maps.html">マップ別おすすめ構成一覧</a>
+        <a href="#" aria-disabled="true">ウルト組み合わせ一覧 <span>工事中</span></a>
+      </nav>
+    </div>
+    <a class="source-link" href="index.html">ヒーロー一覧</a>
+  </header>
+
+  <main class="rank-shell">
+    <section class="rank-panel">
+      <div class="diagnosis-intro">
+        <p class="eyebrow">2026年4月版</p>
+        <h2 id="rankTitle">使いやすさと強さで見る初心者向けランク</h2>
+        <p id="rankLead">Sが一番使いやすく現環境でも強め、Cは強い場面があっても操作や判断が難しいヒーローです。</p>
+      </div>
+
+      <div class="rank-mode-filter" aria-label="ランク表の種類">
+        <button class="rank-mode-button active" data-mode="beginner">初心者</button>
+        <button class="rank-mode-button" data-mode="advanced">中級者～上級者</button>
+      </div>
+
+      <div class="rank-filter" aria-label="ロールで絞り込み">
+        <button class="rank-filter-button active" data-role="all">全ロール</button>
+        <button class="rank-filter-button" data-role="tank">タンク</button>
+        <button class="rank-filter-button" data-role="damage">ダメージ</button>
+        <button class="rank-filter-button" data-role="support">サポート</button>
+      </div>
+
+      <div class="rank-legend" aria-label="ランクの見方">
+        <span><strong>S</strong> とても使いやすく強い</span>
+        <span><strong>A</strong> おすすめしやすい</span>
+        <span><strong>B</strong> 判断や練習が必要</span>
+        <span><strong>C</strong> 難易度が高い</span>
+      </div>
+    </section>
+
+    <section id="rankBoard" class="rank-board" aria-live="polite"></section>
+  </main>
+
+  <script src="ranks.js"></script>
+</body>
+</html>

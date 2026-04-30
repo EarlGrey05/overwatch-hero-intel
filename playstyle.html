@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>プレイスタイルヒーロー診断 | Overwatch Hero Intel</title>
+  <link rel="preconnect" href="https://overfast-api.tekrop.fr">
+  <link rel="preconnect" href="https://d15f34w2p8l1cc.cloudfront.net">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <p class="eyebrow">プレイスタイルヒーロー診断</p>
+      <h1>EarlGreyが作ったOverWatchサイト♡</h1>
+      <nav class="site-links" aria-label="サイト内リンク集">
+        <a href="index.html">ヒーロー情報へ戻る</a>
+        <a href="ranks.html">現環境のヒーローランク表</a>
+        <a href="matchups.html">ヒーロー相性表</a>
+        <a href="maps.html">マップ別おすすめ構成一覧</a>
+        <a href="#" aria-disabled="true">ウルト組み合わせ一覧 <span>工事中</span></a>
+      </nav>
+    </div>
+    <a class="source-link" href="index.html">ヒーロー一覧</a>
+  </header>
+
+  <main class="diagnosis-shell">
+    <section class="diagnosis-panel">
+      <div class="diagnosis-intro">
+        <p class="eyebrow">質問に答えるだけ</p>
+        <h2>あなたに合いそうなヒーローを診断</h2>
+        <p>好きな戦い方を選ぶと、プレイスタイルに近いヒーローをおすすめ順に表示します。</p>
+      </div>
+
+      <form id="playstyleForm" class="question-list">
+        <fieldset class="question-card role-select-card">
+          <legend>最初にロールを選択</legend>
+          <label><input type="radio" name="selectedRole" value="tank"> タンクからおすすめを選ぶ</label>
+          <label><input type="radio" name="selectedRole" value="damage"> ダメージからおすすめを選ぶ</label>
+          <label><input type="radio" name="selectedRole" value="support"> サポートからおすすめを選ぶ</label>
+        </fieldset>
+
+        <div id="roleQuestionIntro" class="role-question-intro">
+          <p>ロールを選ぶと、そのロール専用の7つの質問が表示されます。</p>
+        </div>
+
+        <div id="questionFields" class="question-list"></div>
+
+        <div class="diagnosis-actions">
+          <button id="diagnosisButton" class="primary-action" type="submit" disabled>診断する</button>
+          <button class="secondary-action" type="reset">選び直す</button>
+        </div>
+      </form>
+    </section>
+
+    <aside class="diagnosis-result" aria-live="polite">
+      <p class="eyebrow">診断結果</p>
+      <div id="diagnosisStatus" class="result-empty">
+        <h2>質問に答えると結果が表示されます</h2>
+        <p>おすすめヒーローと、合っている理由をここに表示します。</p>
+      </div>
+      <div id="resultList" class="result-list"></div>
+    </aside>
+  </main>
+
+  <script src="playstyle.js"></script>
+</body>
+</html>

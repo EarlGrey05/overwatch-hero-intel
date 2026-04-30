@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ヒーロー相性表 | Overwatch Hero Intel</title>
+  <link rel="preconnect" href="https://overfast-api.tekrop.fr">
+  <link rel="preconnect" href="https://d15f34w2p8l1cc.cloudfront.net">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <p class="eyebrow">ヒーロー相性表</p>
+      <h1>EarlGreyが作ったOverWatchサイト♡</h1>
+      <nav class="site-links" aria-label="サイト内リンク集">
+        <a href="index.html">ヒーロー情報へ戻る</a>
+        <a href="playstyle.html">プレイスタイルヒーロー診断</a>
+        <a href="ranks.html">現環境のヒーローランク表</a>
+        <a href="maps.html">マップ別おすすめ構成一覧</a>
+        <a href="#" aria-disabled="true">ウルト組み合わせ一覧 <span>工事中</span></a>
+      </nav>
+    </div>
+    <a class="source-link" href="index.html">ヒーロー一覧</a>
+  </header>
+
+  <main class="matchup-shell">
+    <section class="matchup-picker-panel">
+      <div class="diagnosis-intro">
+        <p class="eyebrow">キャラクターを選択</p>
+        <h2>味方相性・苦手な相手・アンチピックをチェック</h2>
+        <p>ヒーローを選ぶと、相性が良い味方、苦手な相手や状況、アンチピック候補を表示します。</p>
+      </div>
+
+      <div class="matchup-controls">
+        <input id="matchupSearch" type="search" placeholder="ヒーロー名で検索" autocomplete="off">
+        <select id="matchupRole">
+          <option value="all">すべてのロール</option>
+          <option value="tank">タンク</option>
+          <option value="damage">ダメージ</option>
+          <option value="support">サポート</option>
+        </select>
+      </div>
+
+      <div id="matchupHeroGrid" class="matchup-hero-grid" aria-label="ヒーロー選択"></div>
+    </section>
+
+    <section class="matchup-result-panel" aria-live="polite">
+      <div id="matchupSelected" class="matchup-selected">
+        <p class="eyebrow">相性結果</p>
+        <h2>ヒーローを選んでください</h2>
+        <p>例: ゲンジに強いヒーロー、ファラと相性が良いサポート、ラインハルト構成に合うDPSを確認できます。</p>
+      </div>
+      <div id="matchupResults" class="matchup-results"></div>
+    </section>
+  </main>
+
+  <script src="matchups.js"></script>
+</body>
+</html>
