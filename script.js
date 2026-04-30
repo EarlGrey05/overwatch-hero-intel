@@ -3561,7 +3561,7 @@ function bindEvents() {
 function renderHeroes() {
   const filtered = state.heroes.filter((hero) => {
     const matchesRole = state.role === "all" || hero.role === state.role;
-    const matchesQuery = getHeroSearchText(hero).includes(state.query);
+    const matchesQuery = matchesHeroSearch(hero, state.query);
     return matchesRole && matchesQuery;
   });
 
@@ -4174,16 +4174,20 @@ function formatSubrole(subrole) {
   return labels[subrole] || subrole;
 }
 
-function getHeroSearchText(hero) {
+function getHeroSearchTerms(hero) {
   const aliases = heroSearchAliases[hero.key] || [];
   return [
     hero.key,
     hero.name,
-    hero.role,
-    formatRole(hero.role),
-    formatSubrole(hero.subrole),
     ...aliases
-  ].map(normalizeSearchText).join(" ");
+  ].map(normalizeSearchText).filter(Boolean);
+}
+
+function matchesHeroSearch(hero, query) {
+  if (!query) {
+    return true;
+  }
+  return getHeroSearchTerms(hero).some((term) => term.startsWith(query));
 }
 
 function normalizeSearchText(value = "") {
