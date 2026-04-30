@@ -894,7 +894,7 @@ const officialJaOverrides = {
   anran: {
     nameJa: "アンラン",
     main: "朱雀扇",
-    ultimate: "朱羽焚",
+    ultimate: "朱羽焚 / 朱魂返",
     abilities: [
       {
         name: "朱雀扇",
@@ -928,7 +928,7 @@ const officialJaOverrides = {
       },
       {
         name: "朱魂返",
-        tier: "ability",
+        tier: "ultimate",
         description: "デス時に発動することで、爆発とともに自己蘇生する",
         icon: "https://d15f34w2p8l1cc.cloudfront.net/overwatch/9060d9e2e407a31ab95948e6512373a4318ebd8883aefa91e9f2fa9bbffb7076.png"
       },
@@ -3523,7 +3523,9 @@ async function init() {
   }
   renderHeroes();
   if (state.heroes.length) {
-    selectHero(state.heroes[0].key);
+    const requestedKey = getRequestedHeroKey();
+    const initialHero = state.heroes.find((hero) => hero.key === requestedKey) || state.heroes[0];
+    selectHero(initialHero.key);
   }
 }
 
@@ -3556,6 +3558,11 @@ function bindEvents() {
       renderHeroes();
     });
   });
+}
+
+function getRequestedHeroKey() {
+  const params = new URLSearchParams(window.location.search);
+  return String(params.get("hero") || "").normalize("NFKC").toLowerCase().trim();
 }
 
 function renderHeroes() {
