@@ -12,7 +12,7 @@
   <header class="topbar">
     <div>
       <p class="eyebrow">ヒーロー相性表</p>
-      <h1>EarlGreyが作ったOverWatchサイト♡</h1>
+      <h1>OverWatchサイト</h1>
       <nav class="site-links" aria-label="サイト内リンク集">
         <a href="index.html">ヒーロー情報へ戻る</a>
         <a href="playstyle.html">プレイスタイルヒーロー診断</a>
@@ -28,18 +28,18 @@
     <section class="matchup-picker-panel">
       <div class="diagnosis-intro">
         <p class="eyebrow">キャラクターを選択</p>
-        <h2>味方相性・苦手な相手・アンチピックをチェック</h2>
-        <p>ヒーローを選ぶと、相性が良い味方、苦手な相手や状況、アンチピック候補を表示します。</p>
+        <h2>相手にいるヒーローへの対策をチェック</h2>
+        <p>敵チームで暴れているヒーローを選ぶと、弱点、出しやすい対策候補、初心者向けの動き方を確認できます。</p>
       </div>
 
       <div class="matchup-controls">
         <input id="matchupSearch" type="search" placeholder="ヒーロー名で検索" autocomplete="off">
-        <select id="matchupRole">
-          <option value="all">すべてのロール</option>
-          <option value="tank">タンク</option>
-          <option value="damage">ダメージ</option>
-          <option value="support">サポート</option>
-        </select>
+        <div class="role-tabs" aria-label="ロールで絞り込み">
+          <button class="role-tab active" type="button" data-role="all">すべて</button>
+          <button class="role-tab" type="button" data-role="tank">タンク</button>
+          <button class="role-tab" type="button" data-role="damage">ダメージ</button>
+          <button class="role-tab" type="button" data-role="support">サポート</button>
+        </div>
       </div>
 
       <div id="matchupHeroGrid" class="matchup-hero-grid" aria-label="ヒーロー選択"></div>
@@ -48,8 +48,8 @@
     <section class="matchup-result-panel" aria-live="polite">
       <div id="matchupSelected" class="matchup-selected">
         <p class="eyebrow">相性結果</p>
-        <h2>ヒーローを選んでください</h2>
-        <p>例: ゲンジに強いヒーロー、ファラと相性が良いサポート、ラインハルト構成に合うDPSを確認できます。</p>
+        <h2>対策したいヒーローを選んでください</h2>
+        <p>最初は全員を対策しようとせず、一番暴れている敵1人だけを見るのがおすすめです。</p>
       </div>
       <div id="matchupResults" class="matchup-results"></div>
     </section>
